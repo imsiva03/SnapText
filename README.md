@@ -2,9 +2,35 @@
 
 Instant screenshot-to-text Chrome extension (Manifest V3) backed by a Spring Boot + Tess4J (Tesseract OCR) REST API.
 
+## Tech Stack
+
+### Backend
+- **Java** (17+)
+- **Spring Boot** (`3.3.5`)
+- **Spring Web** (REST Controller & Multipart Upload)
+- **Tess4J** (`5.12.0`)
+- **Tesseract OCR**
+- **Maven**
+
+### Frontend / Chrome Extension
+- **JavaScript** (ES2022+)
+- **HTML5**
+- **CSS3**
+- **Chrome Extension Manifest V3**
+
+## Architecture
+
+```
+Chrome Extension (Ctrl+Shift+X / Paste Snip / PC Image)
+  → Screenshot Capture & Area Selection / Image Normalization
+  → Spring Boot REST API (POST /api/ocr/extract)
+  → Tess4J → Tesseract OCR
+  → JSON Response → Clipboard & Extension Popup
+```
+
 ## Project Structure
 
-- `backend/` — Spring Boot (`3.3.5`, Java 17+) REST API using Tess4J & Tesseract OCR
+- `backend/` — Spring Boot REST API (`OcrController` → `OcrService`) using Tess4J & Tesseract OCR
 - `extension/` — Chrome Extension (Manifest V3) with area-selection overlay (`Ctrl+Shift+X`), PC image upload/dropzone, clipboard snip paste (`Ctrl+V`), and popup UI
 
 ## Prerequisites
