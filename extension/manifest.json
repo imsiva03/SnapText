@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "SnapText",
+  "version": "0.1.0",
+  "description": "Extract text instantly from any selected area of a webpage using local Tesseract OCR.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "clipboardRead"
+  ],
+  "host_permissions": [
+    "http://localhost:8080/*"
+  ],
+  "commands": {
+    "capture-area": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+X",
+        "mac": "Command+Shift+X"
+      },
+      "description": "Capture a screen region and extract text"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "SnapText"
+  }
+}

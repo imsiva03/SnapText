@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SnapText</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <div>
+      <h1>SnapText</h1>
+      <span class="shortcut">Ctrl + Shift + X</span>
+    </div>
+    <button id="captureBtn" class="btn primary">Capture Tab</button>
+  </header>
+
+  <section class="pc-actions">
+    <button id="pasteImageBtn" class="btn secondary">Paste Snip (Ctrl+V)</button>
+    <button id="openUploadBtn" class="btn ghost">Open PC Image</button>
+  </section>
+
+  <main>
+    <div id="status" class="status"></div>
+    <textarea id="resultText" placeholder="Captured or extracted text will appear here..." readonly></textarea>
+    <div class="actions">
+      <button id="copyBtn" class="btn secondary" disabled>Copy Text</button>
+      <button id="clearBtn" class="btn ghost">Clear</button>
+    </div>
+  </main>
+
+  <script src="ocr-client.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

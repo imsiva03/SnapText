@@ -1,0 +1,15 @@
+# Maven / Java build output
+backend/target/
+*.class
+*.jar
+*.war
+*.log
+
+# IntelliJ IDEA
+.idea/
+*.iml
+out/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
