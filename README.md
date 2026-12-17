@@ -81,6 +81,7 @@ The cropped or uploaded image is sent to a local Spring Boot REST API backed by 
 
 ## Technology Stack
 
+<<<<<<< HEAD
 | Layer              | Technology                         | Purpose                                                 |
 | ------------------ | ---------------------------------- | ------------------------------------------------------- |
 | Extension Platform | Chrome Manifest V3                 | Extension lifecycle, commands, scripting, and storage   |
@@ -92,6 +93,19 @@ The cropped or uploaded image is sent to a local Spring Boot REST API backed by 
 | OCR Engine         | Tesseract OCR                      | Local optical character recognition (`eng` traineddata) |
 | Backend Build Tool | Apache Maven                       | Dependency management, testing, and JAR packaging       |
 | Testing            | Spring Boot Test & MockMvc         | Automated REST API and OCR integration tests            |
+=======
+| Layer | Technology | Purpose |
+| --- | --- | --- |
+| Extension Platform | Chrome Manifest V3 | Extension lifecycle, commands, scripting, and storage |
+| Extension Frontend | HTML5, CSS3, JavaScript | Overlay UI, popup interface, and PC image upload page |
+| Image Processing | HTML5 Canvas & `createImageBitmap` | High-DPI cropping and PNG normalization |
+| Backend Language | Java 17+ | Server-side application logic |
+| Backend Framework | Spring Boot 3.3.5 (Spring Web) | Embedded Tomcat server and REST API endpoints |
+| OCR Wrapper | Tess4J 5.12.0 | JNA bridge from Java to native Tesseract OCR |
+| OCR Engine | Tesseract OCR | Local optical character recognition (`eng` traineddata) |
+| Backend Build Tool | Apache Maven | Dependency management, testing, and JAR packaging |
+| Testing | Spring Boot Test & MockMvc | Automated REST API and OCR integration tests |
+>>>>>>> 698240b39b060b58302c4376451fca421387c389
 
 ---
 
@@ -165,6 +179,7 @@ snaptext/
 
 ### Backend File Responsibilities
 
+<<<<<<< HEAD
 | File                       | Responsibility                                                       |
 | -------------------------- | -------------------------------------------------------------------- |
 | `SnapTextApplication.java` | Spring Boot application entry point                                  |
@@ -183,6 +198,26 @@ snaptext/
 | `ocr-client.js`                         | Shared PNG normalization and clipboard image helpers                   |
 | `popup.html` / `popup.css` / `popup.js` | Popup UI for tab capture, snip paste, viewing, and copying text        |
 | `upload.html` / `upload.js`             | Full-tab workspace for PC image browsing, drag-and-drop, and preview   |
+=======
+| File | Responsibility |
+| --- | --- |
+| `SnapTextApplication.java` | Spring Boot application entry point |
+| `OcrController.java` | Exposes `/api/ocr/health` and `/api/ocr/extract` endpoints |
+| `OcrService.java` | Decodes uploaded images and executes Tesseract OCR via Tess4J |
+| `application.properties` | Configures server port, multipart upload limits, and Tesseract paths |
+| `OcrControllerTest.java` | MockMvc tests verifying health, validation, and real OCR output |
+
+### Extension File Responsibilities
+
+| File | Responsibility |
+| --- | --- |
+| `manifest.json` | Manifest V3 permissions, host access, and `Ctrl+Shift+X` command |
+| `background.js` | Service worker coordinating tab capture, API calls, and storage |
+| `overlay.js` / `overlay.css` | Full-viewport drag-to-select overlay, DPI-aware crop, and toast alerts |
+| `ocr-client.js` | Shared PNG normalization and clipboard image helpers |
+| `popup.html` / `popup.css` / `popup.js` | Popup UI for tab capture, snip paste, viewing, and copying text |
+| `upload.html` / `upload.js` | Full-tab workspace for PC image browsing, drag-and-drop, and preview |
+>>>>>>> 698240b39b060b58302c4376451fca421387c389
 
 ---
 
@@ -221,10 +256,17 @@ When an image is submitted, the backend:
 
 ## API Endpoints
 
+<<<<<<< HEAD
 | Method | Endpoint           | Content-Type                    | Description                                            |
 | ------ | ------------------ | ------------------------------- | ------------------------------------------------------ |
 | `GET`  | `/api/ocr/health`  | `application/json`              | Returns `{"status": "ok"}` when the backend is running |
 | `POST` | `/api/ocr/extract` | `multipart/form-data` (`image`) | Extracts text from an uploaded image and returns JSON  |
+=======
+| Method | Endpoint | Content-Type | Description |
+| --- | --- | --- | --- |
+| `GET` | `/api/ocr/health` | `application/json` | Returns `{"status": "ok"}` when the backend is running |
+| `POST` | `/api/ocr/extract` | `multipart/form-data` (`image`) | Extracts text from an uploaded image and returns JSON |
+>>>>>>> 698240b39b060b58302c4376451fca421387c389
 
 ### Example Request
 
@@ -293,7 +335,11 @@ http://localhost:8080/api/ocr/health
 1. Open `chrome://extensions` in Google Chrome.
 2. Enable **Developer mode** in the top-right corner.
 3. Click **Load unpacked** and select the `extension/` folder inside `SnapText`.
+<<<<<<< HEAD
 4. _(Optional)_ Pin **SnapText** to the Chrome toolbar and verify `Ctrl + Shift + X` under `chrome://extensions/shortcuts`.
+=======
+4. *(Optional)* Pin **SnapText** to the Chrome toolbar and verify `Ctrl + Shift + X` under `chrome://extensions/shortcuts`.
+>>>>>>> 698240b39b060b58302c4376451fca421387c389
 
 ### Step 4 — Capture and Extract Text
 
@@ -311,6 +357,7 @@ Backend settings are defined in:
 backend/src/main/resources/application.properties
 ```
 
+<<<<<<< HEAD
 | Property                                    | Default Value                             | Description                                   |
 | ------------------------------------------- | ----------------------------------------- | --------------------------------------------- |
 | `server.port`                               | `8080`                                    | Spring Boot HTTP server port                  |
@@ -318,6 +365,15 @@ backend/src/main/resources/application.properties
 | `spring.servlet.multipart.max-request-size` | `10MB`                                    | Maximum multipart request size                |
 | `tesseract.datapath`                        | `C:/Program Files/Tesseract-OCR/tessdata` | Directory containing Tesseract language files |
 | `tesseract.language`                        | `eng`                                     | Default OCR language                          |
+=======
+| Property | Default Value | Description |
+| --- | --- | --- |
+| `server.port` | `8080` | Spring Boot HTTP server port |
+| `spring.servlet.multipart.max-file-size` | `10MB` | Maximum allowed uploaded image size |
+| `spring.servlet.multipart.max-request-size` | `10MB` | Maximum multipart request size |
+| `tesseract.datapath` | `C:/Program Files/Tesseract-OCR/tessdata` | Directory containing Tesseract language files |
+| `tesseract.language` | `eng` | Default OCR language |
+>>>>>>> 698240b39b060b58302c4376451fca421387c389
 
 ---
 
