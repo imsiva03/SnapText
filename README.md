@@ -311,7 +311,6 @@ git --version
 
 ```bash
 git clone https://github.com/imsiva03/SnapText.git
-cd SnapText
 ```
 
 ### Step 2 — Start the Backend
