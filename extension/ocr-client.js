@@ -7,6 +7,7 @@ window.SnapTextClient = {
     const ctx = canvas.getContext("2d");
     ctx.drawImage(bitmap, 0, 0);
     bitmap.close();
+    
     return canvas.toDataURL("image/png");
   },
 
