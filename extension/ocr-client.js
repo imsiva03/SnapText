@@ -23,7 +23,6 @@ window.SnapTextClient = {
 
     return response.text || "";
   },
-
   async readClipboardImage() {
     const items = await navigator.clipboard.read();
     for (const item of items) {
