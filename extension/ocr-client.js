@@ -42,7 +42,7 @@ window.SnapTextClient = {
     }
     for (const item of items) {
       if (item.type.startsWith("image/")) {
-        return item.getAsFile();
+        return item.getgetAsFile();
       }
     }
     return null;
